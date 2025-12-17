@@ -9,7 +9,7 @@ services:
     depends_on:
       - db
     environment:
-      - DB_HOST=db       # Tên host là tên service ở dưới (quan trọng!)
+      - DB_HOST=db     # Tên host là tên service ở dưới (quan trọng!)
       - DB_USER=root
       - DB_PASS=rootpassword
       - DB_NAME=csdl
@@ -20,10 +20,10 @@ services:
   db:
     image: mysql:8.0
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: csdl
     volumes:
-      - db_data:/var/lib/mysql
+      #- db_data:/var/lib/mysql
       # Dòng dưới này cực hay: Tự động import database.sql khi chạy lần đầu
       - ./csdl.sql:/docker-entrypoint-initdb.d/init.sql
 
